@@ -1,0 +1,114 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Smart Civic - Login</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <main class="card">
+
+    <div class="logo">
+      <img
+        src="smart-civic-logo.png"
+        class="logo-icon"
+        alt="Smart Civic Logo"
+      >
+
+      <div class="logo-text">
+        <h2>Smart Civic</h2>
+        <p>Together for a Better Tomorrow</p>
+      </div>
+    </div>
+
+    <h1 class="title">Welcome <span>Back</span></h1>
+    <p class="subtitle">Login to your account</p>
+
+    <form id="loginForm" action="#" method="post" novalidate>
+
+      <!-- MOBILE NUMBER -->
+      <div class="field">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+          <rect x="6" y="2" width="12" height="20" rx="2" fill="none" stroke="currentColor" stroke-width="2"/>
+          <path d="M10 5h4M11 19h2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+        </svg>
+
+        <input
+          type="tel"
+          id="phone"
+          name="identifier"
+          placeholder="Enter your mobile number"
+          autocomplete="tel"
+          inputmode="numeric"
+          maxlength="10"
+          pattern="[0-9]{10}"
+          required
+        >
+      </div>
+
+      <!-- PASSWORD -->
+      <div class="field">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M7 10V7a5 5 0 0 1 10 0v3" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+          <rect x="4" y="10" width="16" height="11" rx="2.5" fill="currentColor"/>
+          <circle cx="12" cy="15" r="1.5" fill="#fff"/>
+          <rect x="11.2" y="15" width="1.6" height="3" fill="#fff"/>
+        </svg>
+
+        <input
+          type="password"
+          id="password"
+          name="password"
+          placeholder="Password"
+          autocomplete="current-password"
+          required
+        >
+
+        <button type="button" class="toggle" data-target="password" aria-label="Show password">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path class="eye" d="M1.5 12S5.5 5 12 5s10.5 7 10.5 7-4 7-10.5 7S1.5 12 1.5 12z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+            <circle class="eye" cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="2"/>
+            <line class="slash" x1="3" y1="3" x2="21" y2="21" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+
+      <div class="options">
+        <label class="remember">
+          <input type="checkbox" id="remember"> Remember me
+        </label>
+
+        <a href="forgot_password.html" class="forgot">Forgot password?</a>
+      </div>
+
+      <p class="error" id="errorMsg" role="alert"></p>
+
+      <button type="submit" class="btn-register">
+        Login
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M4 12h16M13 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </button>
+
+    </form>
+
+    <div class="divider"><span>or</span></div>
+
+    <p class="login-text">
+      Don't have an account?
+      <a href="index.html?register=1">Register</a>
+    </p>
+
+  </main>
+
+  <script src="login.js"></script>
+</body>
+</html>

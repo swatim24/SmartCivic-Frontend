@@ -1,0 +1,89 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Profile | Smart Civic</title>
+
+    <link rel="stylesheet" href="profile.css">
+    <link rel="stylesheet" href="shell.css">
+</head>
+
+<body>
+
+    <div class="profile-container">
+
+        <h1>Edit Profile</h1>
+        <p>Update your personal, academic and address details.</p>
+
+        <form id="editProfileForm">
+
+            <h2>Personal Details</h2>
+
+            <label for="fullName">Full Name</label>
+            <input type="text" id="fullName" required>
+
+            <label for="email">Email Address</label>
+            <input type="email" id="email" required>
+
+            <label for="phone">Mobile Number</label>
+            <input
+                type="tel"
+                id="phone"
+                readonly
+                aria-describedby="phoneNote"
+            >
+            <small id="phoneNote">
+                Your verified mobile number cannot be changed.
+            </small>
+
+            <!-- ACADEMIC DETAILS -->
+            <section id="academicDetailsSection" hidden>
+
+                <h2 id="academicDetailsHeading">Academic Details</h2>
+
+                <div id="academicFields"></div>
+
+            </section>
+
+            <h2>Address Details</h2>
+
+            <label for="country">Country</label>
+            <input type="text" id="country" required>
+
+            <label for="houseAddress">House Address</label>
+            <textarea id="houseAddress" required></textarea>
+
+            <label for="locality">Locality</label>
+            <input type="text" id="locality" required>
+
+            <label for="city">City</label>
+            <input type="text" id="city" required>
+
+            <label for="state">State</label>
+            <input type="text" id="state" required>
+
+            <label for="district">District</label>
+            <input type="text" id="district" required>
+
+            <label for="pinCode">PIN Code</label>
+            <input type="text" id="pinCode" required>
+
+            <div id="message"></div>
+
+            <button type="submit" id="saveButton">
+                Save Changes
+            </button>
+
+            <a href="my-profile.html">Cancel</a>
+
+        </form>
+
+    </div>
+
+    <script src="shell.js"></script>
+    <script src="edit-profile.js"></script>
+
+</body>
+</html>

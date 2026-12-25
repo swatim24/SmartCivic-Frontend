@@ -1,0 +1,257 @@
+
+/* --------------------------------------------------
+   SMART CIVIC - PROFILE PAGE STYLING
+-------------------------------------------------- */
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #eef2f7;
+    padding: 30px 15px;
+    color: #0b2a6b;
+    min-height: 100vh;
+}
+
+/* --------------------------------------------------
+   PROFILE CONTAINER
+-------------------------------------------------- */
+
+.profile-container {
+    width: 100%;
+    max-width: 650px;
+    margin: 20px auto;
+    background: #ffffff;
+    padding: 32px;
+    border-radius: 18px;
+    box-shadow: 0 8px 25px rgba(11, 42, 107, 0.12);
+}
+
+/* --------------------------------------------------
+   HEADINGS
+-------------------------------------------------- */
+
+h1 {
+    text-align: center;
+    color: #0b2a6b;
+    margin-bottom: 8px;
+    font-size: 28px;
+}
+
+.profile-container > p {
+    text-align: center;
+    color: #64748b;
+    margin-bottom: 28px;
+    line-height: 1.5;
+}
+
+h2 {
+    color: #1e6fd0;
+    font-size: 20px;
+    margin: 25px 0 18px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #d5deeb;
+}
+
+/* --------------------------------------------------
+   FORM LABELS
+-------------------------------------------------- */
+
+label {
+    display: block;
+    margin: 16px 0 7px;
+    font-weight: 600;
+    color: #334155;
+    font-size: 14px;
+}
+
+label span {
+    color: #dc2626;
+}
+
+/* --------------------------------------------------
+   INPUT FIELDS
+-------------------------------------------------- */
+
+input,
+select,
+textarea {
+    display: block;
+    width: 100%;
+    padding: 13px 14px;
+    border: 1px solid #c7d1e6;
+    border-radius: 9px;
+    font-size: 15px;
+    font-family: Arial, sans-serif;
+    background: #ffffff;
+    color: #334155;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+textarea {
+    min-height: 100px;
+    resize: vertical;
+    line-height: 1.5;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    outline: none;
+    border-color: #1e6fd0;
+    box-shadow: 0 0 0 3px rgba(30, 111, 208, 0.12);
+}
+
+/* Read-only mobile number */
+
+input[readonly] {
+    background: #f1f5f9;
+    color: #64748b;
+    cursor: not-allowed;
+}
+
+/* --------------------------------------------------
+   BUTTONS
+-------------------------------------------------- */
+
+button {
+    width: 100%;
+    padding: 14px;
+    margin-top: 25px;
+    border: none;
+    border-radius: 10px;
+    background: linear-gradient(
+        90deg,
+        #0a559c,
+        #0a9aa6,
+        #2ed15f
+    );
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: opacity 0.2s, transform 0.2s;
+}
+
+button:hover {
+    opacity: 0.92;
+}
+
+button:active {
+    transform: scale(0.99);
+}
+
+button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* --------------------------------------------------
+   MESSAGE
+-------------------------------------------------- */
+
+#message {
+    margin-top: 15px;
+    text-align: center;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+/* --------------------------------------------------
+   OPTIONAL NOTE
+-------------------------------------------------- */
+
+.optional-note {
+    color: #64748b;
+    font-size: 13px;
+    font-weight: normal;
+}
+
+/* --------------------------------------------------
+   CANCEL LINK
+-------------------------------------------------- */
+
+.profile-container form > a {
+    display: block;
+    text-align: center;
+    margin-top: 16px;
+    color: #1e6fd0;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.profile-container form > a:hover {
+    text-decoration: underline;
+}
+
+/* --------------------------------------------------
+   TABLET
+-------------------------------------------------- */
+
+@media (max-width: 768px) {
+
+    body {
+        padding: 20px 12px;
+    }
+
+    .profile-container {
+        max-width: 550px;
+        padding: 26px 22px;
+        margin: 10px auto;
+    }
+
+}
+
+/* --------------------------------------------------
+   MOBILE
+-------------------------------------------------- */
+
+@media (max-width: 480px) {
+
+    body {
+        padding: 12px 10px;
+    }
+
+    .profile-container {
+        width: 100%;
+        max-width: 100%;
+        padding: 22px 16px;
+        margin: 5px auto;
+        border-radius: 13px;
+    }
+
+    h1 {
+        font-size: 23px;
+    }
+
+    .profile-container > p {
+        font-size: 13px;
+        margin-bottom: 22px;
+    }
+
+    h2 {
+        font-size: 18px;
+        margin-top: 22px;
+    }
+
+    label {
+        font-size: 14px;
+    }
+
+    input,
+    select,
+    textarea {
+        padding: 12px;
+        font-size: 16px;
+    }
+
+    button {
+        padding: 13px;
+        font-size: 15px;
+    }
+
+}

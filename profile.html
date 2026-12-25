@@ -1,0 +1,116 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Smart Civic - Complete Profile</title>
+  <link rel="stylesheet" href="profile.css">
+</head>
+
+<body>
+  <main class="profile-container">
+
+    <h1>Welcome to Smart Civic</h1>
+    <p class="subtitle">Complete your personal details to continue</p>
+
+    <h2 id="roleTitle">Personal Details</h2>
+
+    <form id="profileForm">
+
+      <h3>Personal Information</h3>
+
+      <label for="fullName">Full Name <span>*</span></label>
+      <input type="text" id="fullName" required>
+
+      <h3>Contact Details</h3>
+
+      <label for="email">Email Address <span>*</span></label>
+      <input type="email" id="email" required>
+
+      <label for="phone">Mobile Number <span>*</span></label>
+      <input
+        type="tel"
+        id="phone"
+        maxlength="10"
+        pattern="[6-9][0-9]{9}"
+        required
+      >
+
+      <h3>Address Details</h3>
+
+      <label for="country">Country <span>*</span></label>
+      <input type="text" id="country" value="India" readonly required>
+
+      <label for="houseAddress">House / Building / Street Address <span>*</span></label>
+      <textarea
+        id="houseAddress"
+        rows="4"
+        placeholder="Enter your house number, building name and street address"
+        required
+      ></textarea>
+
+      <label for="locality">Area / Locality <span>*</span></label>
+      <input
+        type="text"
+        id="locality"
+        placeholder="Enter your area or locality"
+        required
+      >
+
+      <label for="city">City / Town <span>*</span></label>
+      <input
+        type="text"
+        id="city"
+        placeholder="Enter your city or town"
+        required
+      >
+
+      <label for="state">State <span>*</span></label>
+      <input
+        type="text"
+        id="state"
+        placeholder="Enter your state"
+        required
+      >
+
+      <label for="district">District <span>*</span></label>
+      <input
+        type="text"
+        id="district"
+        list="districtList"
+        placeholder="Enter or select your district"
+        required
+      >
+
+      <datalist id="districtList"></datalist>
+
+      <label for="pinCode">PIN Code <span>*</span></label>
+      <input
+        type="text"
+        id="pinCode"
+        maxlength="6"
+        pattern="[0-9]{6}"
+        placeholder="Enter 6-digit PIN code"
+        required
+      >
+
+      <label for="profilePhoto">Profile Photo</label>
+      <input
+        type="file"
+        id="profilePhoto"
+        accept="image/*"
+      >
+
+      <div id="roleFields"></div>
+
+      <button type="submit">Submit Details</button>
+
+      <p id="message"></p>
+
+    </form>
+  </main>
+
+  <script src="profile.js"></script>
+</body>
+</html>

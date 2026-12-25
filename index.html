@@ -1,0 +1,248 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Smart Civic - Register</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+
+  <!-- CHECK LOGIN SESSION AND SELECT APP ENTRY PAGE -->
+  <script>
+  (function () {
+
+      document.documentElement.style.visibility = "hidden";
+
+      async function checkAppEntry() {
+
+          const params = new URLSearchParams(window.location.search);
+          const registerRequested = params.get("register") === "1";
+
+          try {
+
+              const response = await fetch(
+                  "http://127.0.0.1:5000/auth/status",
+                  {
+                      method: "GET",
+                      credentials: "include"
+                  }
+              );
+
+              if (response.ok) {
+
+                  const result = await response.json();
+
+                  if (result.authenticated) {
+                      window.location.replace("dashboard.html");
+                      return;
+                  }
+              }
+
+          } catch (error) {
+              console.error("App session check:", error);
+          }
+
+          if (registerRequested) {
+              document.documentElement.style.visibility = "visible";
+              return;
+          }
+
+          const hasAccount =
+              localStorage.getItem("smartCivicHasAccount") === "true";
+
+          const loggedOut =
+              localStorage.getItem("smartCivicLoggedOut") === "true";
+
+          if (hasAccount || loggedOut) {
+              window.location.replace("login.html");
+              return;
+          }
+
+          document.documentElement.style.visibility = "visible";
+      }
+
+      checkAppEntry();
+
+  })();
+  </script>
+
+</head>
+
+<body>
+
+  <main class="card">
+
+    <!-- Logo -->
+    <div class="logo">
+      <img
+        src="smart-civic-logo.png"
+        class="logo-icon"
+        alt="Smart Civic Logo"
+      >
+
+      <div class="logo-text">
+        <h2>Smart Civic</h2>
+        <p>Together for a Better Tomorrow</p>
+      </div>
+    </div>
+
+    <!-- Headings -->
+    <h1 class="title">Welcome to <span>Smart Civic</span></h1>
+    <p class="subtitle">Create your account to get started</p>
+
+    <!-- Registration Form -->
+    <form id="registerForm" action="#" method="post" novalidate>
+
+      <!-- Mobile Number + Send OTP -->
+      <div class="field">
+
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+          <rect x="6" y="2" width="12" height="20" rx="2" fill="currentColor"/>
+          <rect x="9" y="5" width="6" height="11" rx="0.5" fill="#ffffff"/>
+          <circle cx="12" cy="19" r="1" fill="#ffffff"/>
+        </svg>
+
+        <input
+          type="tel"
+          id="contact"
+          name="contact"
+          placeholder="Enter Mobile Number"
+          maxlength="10"
+          inputmode="numeric"
+          autocomplete="tel"
+          required
+        >
+
+        <button type="button" class="otp-btn" id="sendOtp">
+          Send OTP
+        </button>
+
+      </div>
+
+      <!-- OTP Section -->
+      <div id="otpBlock" class="hidden">
+
+        <p class="info" id="otpInfo"></p>
+
+        <div class="field">
+
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 2L4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5z" fill="currentColor"/>
+            <path d="M8.5 12l2.5 2.5 4.5-5" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+
+          <input
+            type="text"
+            id="otp"
+            name="otp"
+            placeholder="Enter OTP"
+            maxlength="6"
+            inputmode="numeric"
+          >
+
+          <button type="button" class="otp-btn" id="verifyOtp">
+            Verify
+          </button>
+
+        </div>
+
+        <p class="error" id="otpErrorMsg" role="alert"></p>
+        <p class="success" id="otpSuccessMsg"></p>
+
+        <div class="links">
+          <button type="button" class="link-btn" id="resendOtp">
+            Resend OTP
+          </button>
+        </div>
+
+      </div>
+
+      <!-- Password -->
+      <div class="field locked" id="passField">
+
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M7 10V7a5 5 0 0 1 10 0v3" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+          <rect x="4" y="10" width="16" height="11" rx="2.5" fill="currentColor"/>
+          <circle cx="12" cy="15" r="1.5" fill="#fff"/>
+          <rect x="11.2" y="15" width="1.6" height="3" fill="#fff"/>
+        </svg>
+
+        <input
+          type="password"
+          id="password"
+          name="password"
+          placeholder="Enter Password (min 8 characters)"
+          disabled
+        >
+
+        <button type="button" class="toggle" data-target="password" aria-label="Show password">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path class="eye" d="M1.5 12S5.5 5 12 5s10.5 7 10.5 7-4 7-10.5 7S1.5 12 1.5 12z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+            <circle class="eye" cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="2"/>
+            <line class="slash" x1="3" y1="3" x2="21" y2="21" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+          </svg>
+        </button>
+
+      </div>
+
+      <!-- Confirm Password -->
+      <div class="field locked" id="confirmField">
+
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M7 10V7a5 5 0 0 1 10 0v3" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+          <rect x="4" y="10" width="16" height="11" rx="2.5" fill="currentColor"/>
+          <circle cx="12" cy="15" r="1.5" fill="#fff"/>
+          <rect x="11.2" y="15" width="1.6" height="3" fill="#fff"/>
+        </svg>
+
+        <input
+          type="password"
+          id="confirmPassword"
+          name="confirmPassword"
+          placeholder="Confirm Password"
+          disabled
+        >
+
+        <button type="button" class="toggle" data-target="confirmPassword" aria-label="Show password">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path class="eye" d="M1.5 12S5.5 5 12 5s10.5 7 10.5 7-4 7-10.5 7S1.5 12 1.5 12z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+            <circle class="eye" cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="2"/>
+            <line class="slash" x1="3" y1="3" x2="21" y2="21" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+          </svg>
+        </button>
+
+      </div>
+
+      <!-- Password / Registration messages -->
+      <p class="error" id="errorMsg" role="alert"></p>
+      <p class="success" id="successMsg"></p>
+
+      <!-- Register Button -->
+      <button type="submit" class="btn-register">
+        Register
+
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M4 12h16M13 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </button>
+
+    </form>
+
+    <div class="divider"><span>or</span></div>
+
+    <p class="login-text">
+      Already have an account?
+      <a href="login.html">Login</a>
+    </p>
+
+  </main>
+
+  <script src="script.js"></script>
+
+</body>
+</html>
