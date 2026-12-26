@@ -7,7 +7,7 @@
 
 document.addEventListener("DOMContentLoaded", function () {
 
-    const API_URL = "http://127.0.0.1:5000";
+   const API_URL = "https://smartcivic-backend-production.up.railway.app";
 
     const MEMBERS_KEY = "smartCivicMembers";
     const LAST_REPORT_KEY = "smartCivicLastDiscussion";

@@ -13,7 +13,7 @@
     const role = SC.getRole();
     const name = SC.getName();
 
-    const API_URL = "http://127.0.0.1:5000";
+    const API_URL = "https://smartcivic-backend-production.up.railway.app";
 
     // ---------- HEADER ----------
 

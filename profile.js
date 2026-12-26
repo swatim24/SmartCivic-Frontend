@@ -484,7 +484,7 @@ profileForm.addEventListener("submit", async function (e) {
     try {
 
         const response = await fetch(
-            "http://127.0.0.1:5000/register",
+        "https://smartcivic-backend-production.up.railway.app/register"    ,
             {
                 method: "POST",
                 credentials: "include",

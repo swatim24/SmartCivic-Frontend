@@ -54,7 +54,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
     const STORAGE_KEY = "smartCivicReports";
 
-    const API_URL = "http://127.0.0.1:5000";
+    const API_URL = "https://smartcivic-backend-production.up.railway.app";
 
     let complaints = [];
     let citizenInputs = [];

@@ -4,7 +4,7 @@
 // MOBILE OTP + 2-MINUTE TIMER + RESEND OTP
 // --------------------------------------------------
 
-const API_URL = "http://127.0.0.1:5000";
+const API_URL = "https://smartcivic-backend-production.up.railway.app";
 
 let currentIdentifier = "";
 let requestId = "";

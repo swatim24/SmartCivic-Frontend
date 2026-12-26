@@ -260,7 +260,7 @@ async function sendOtp() {
     try {
 
         var response = await fetch(
-            "http://127.0.0.1:5000/send-otp",
+            "https://smartcivic-backend-production.up.railway.app/send-otp",
             {
                 method: "POST",
                 headers: {
@@ -380,7 +380,7 @@ async function verifyOtp() {
     try {
 
         var response = await fetch(
-            "http://127.0.0.1:5000/verify-otp",
+            "https://smartcivic-backend-production.up.railway.app/verify-otp",
             {
                 method: "POST",
                 headers: {
@@ -467,7 +467,7 @@ async function resendOtp() {
     try {
 
         var response = await fetch(
-            "http://127.0.0.1:5000/resend-otp",
+            "https://smartcivic-backend-production.up.railway.app/resend-otp",
             {
                 method: "POST",
                 headers: {
